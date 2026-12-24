@@ -1,0 +1,414 @@
+/* Variables de couleurs, définies pour toute la page (:root) */
+:root {
+  /* Couleur de fond de la page */
+  --bg: #f4f6fb;
+  /* Couleur de fond des cartes */
+  --card: #ffffff;
+  /* Couleur du texte principal */
+  --text: #1d2433;
+  /* Couleur du texte secondaire (gris) */
+  --muted: #6b7488;
+  /* Couleur des bordures */
+  --line: #e3e7f0;
+  /* Couleur principale (en-tête, boutons) */
+  --accent: #3d5afe;
+  /* Couleur du texte posé sur la couleur principale */
+  --accent-t: #ffffff;
+  /* Vert du texte "Disponible" */
+  --ok: #1b8a5a;
+  /* Fond vert clair du badge "Disponible" */
+  --ok-bg: #e3f6ec;
+  /* Orange du texte "Emprunté" */
+  --warn: #b4531a;
+  /* Fond orange clair du badge "Emprunté" */
+  --warn-bg: #fdeee1;
+  /* Rouge pour les retards et la suppression */
+  --danger: #c62828;
+}
+
+/* Si l'appareil est en mode sombre, on change les couleurs */
+@media (prefers-color-scheme: dark) {
+  /* On redéfinit les mêmes variables avec des couleurs sombres */
+  :root {
+    /* Fond sombre de la page */
+    --bg: #12151f;
+    /* Fond sombre des cartes */
+    --card: #1b2030;
+    /* Texte clair */
+    --text: #e8ebf4;
+    /* Texte secondaire clair */
+    --muted: #98a1b8;
+    /* Bordures sombres */
+    --line: #2b3248;
+    /* Couleur principale plus claire */
+    --accent: #7c8cff;
+    /* Texte foncé sur la couleur principale */
+    --accent-t: #10131c;
+    /* Vert clair pour fond sombre */
+    --ok: #5fd3a0;
+    /* Fond vert foncé */
+    --ok-bg: #16322a;
+    /* Orange clair pour fond sombre */
+    --warn: #f3a46b;
+    /* Fond orange foncé */
+    --warn-bg: #3a2717;
+    /* Rouge clair pour fond sombre */
+    --danger: #ff7b7b;
+  }
+}
+
+/* Règle appliquée à tous les éléments */
+* {
+  /* La largeur inclut les marges internes et les bordures */
+  box-sizing: border-box;
+}
+
+/* Style de toute la page */
+body {
+  /* Supprime la marge par défaut du navigateur */
+  margin: 0;
+  /* Police : celle du système de l'utilisateur */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Fond de la page (variable définie plus haut) */
+  background: var(--bg);
+  /* Couleur du texte */
+  color: var(--text);
+  /* Espacement entre les lignes de texte */
+  line-height: 1.5;
+}
+
+/* Bandeau du haut */
+header {
+  /* Fond de la couleur principale */
+  background: var(--accent);
+  /* Texte du bandeau */
+  color: var(--accent-t);
+  /* Espace intérieur : 22px en haut/bas, 20px à gauche/droite */
+  padding: 22px 20px;
+}
+/* Titre principal */
+header h1 {
+  /* Pas de marge autour du titre */
+  margin: 0;
+  /* Taille du texte */
+  font-size: 1.4rem;
+}
+/* Sous-titre */
+header p {
+  /* Petite marge au-dessus uniquement */
+  margin: 4px 0 0;
+  /* Légèrement transparent */
+  opacity: .85;
+  /* Texte plus petit */
+  font-size: .9rem;
+}
+/* Zone principale */
+main {
+  /* Largeur maximale du contenu */
+  max-width: 1000px;
+  /* Centre le contenu horizontalement */
+  margin: 0 auto;
+  /* Espace intérieur */
+  padding: 20px;
+}
+
+/* Grille des cartes de statistiques */
+.stats {
+  /* Active la mise en page en grille */
+  display: grid;
+  /* Colonnes d'au moins 150px, autant que la place le permet */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  /* Espace entre les cartes */
+  gap: 12px;
+  /* Espace sous la grille */
+  margin-bottom: 20px;
+}
+/* Une carte de statistique */
+.stat {
+  /* Fond de la carte */
+  background: var(--card);
+  /* Bordure fine */
+  border: 1px solid var(--line);
+  /* Coins arrondis */
+  border-radius: 12px;
+  /* Espace intérieur */
+  padding: 14px 16px;
+}
+/* Le grand chiffre de la carte */
+.stat b {
+  /* Passe à la ligne : le texte descend sous le chiffre */
+  display: block;
+  /* Grande taille */
+  font-size: 1.8rem;
+}
+/* Le libellé sous le chiffre */
+.stat span {
+  /* Gris */
+  color: var(--muted);
+  /* Petite taille */
+  font-size: .85rem;
+}
+
+/* Bloc blanc (formulaire, catalogue) */
+.panel {
+  /* Fond de carte */
+  background: var(--card);
+  /* Bordure fine */
+  border: 1px solid var(--line);
+  /* Coins arrondis */
+  border-radius: 12px;
+  /* Espace intérieur */
+  padding: 16px;
+  /* Espace sous le bloc */
+  margin-bottom: 20px;
+}
+/* Titre d'un bloc */
+.panel h2 {
+  /* Marge uniquement en bas */
+  margin: 0 0 12px;
+  /* Taille du titre */
+  font-size: 1.05rem;
+}
+/* Ligne d'éléments côte à côte */
+.row {
+  /* Disposition en ligne flexible */
+  display: flex;
+  /* Passe à la ligne suivante si manque de place */
+  flex-wrap: wrap;
+  /* Espace entre les éléments */
+  gap: 10px;
+}
+
+/* Champs de saisie et listes déroulantes */
+input, select {
+  /* Même police que le reste de la page */
+  font: inherit;
+  /* Espace intérieur */
+  padding: 9px 11px;
+  /* Bordure fine */
+  border: 1px solid var(--line);
+  /* Coins arrondis */
+  border-radius: 8px;
+  /* Fond du champ */
+  background: var(--bg);
+  /* Couleur du texte saisi */
+  color: var(--text);
+  /* Le champ s'étire, avec une base de 160px */
+  flex: 1 1 160px;
+  /* Permet au champ de rétrécir sur petit écran */
+  min-width: 0;
+}
+/* Boutons */
+button {
+  /* Même police que la page */
+  font: inherit;
+  /* Curseur en forme de main au survol */
+  cursor: pointer;
+  /* Pas de bordure */
+  border: 0;
+  /* Coins arrondis */
+  border-radius: 8px;
+  /* Espace intérieur */
+  padding: 9px 14px;
+  /* Fond de la couleur principale */
+  background: var(--accent);
+  /* Couleur du texte */
+  color: var(--accent-t);
+  /* Texte en gras */
+  font-weight: 600;
+}
+/* Bouton discret (Annuler, Retour) */
+button.ghost {
+  /* Fond transparent */
+  background: transparent;
+  /* Texte de la couleur principale */
+  color: var(--accent);
+  /* Bordure visible */
+  border: 1px solid var(--line);
+}
+/* Bouton de suppression */
+button.del {
+  /* Fond transparent */
+  background: transparent;
+  /* Texte rouge */
+  color: var(--danger);
+  /* Bordure visible */
+  border: 1px solid var(--line);
+}
+/* Petit bouton (dans le tableau) */
+button.small {
+  /* Moins d'espace intérieur */
+  padding: 6px 10px;
+  /* Texte plus petit */
+  font-size: .85rem;
+}
+
+/* Conteneur du tableau */
+.tablewrap {
+  /* Ajoute un défilement horizontal si le tableau est trop large */
+  overflow-x: auto;
+}
+/* Le tableau */
+table {
+  /* Pleine largeur */
+  width: 100%;
+  /* Fusionne les bordures des cellules */
+  border-collapse: collapse;
+  /* Taille du texte */
+  font-size: .93rem;
+}
+/* Cellules d'en-tête et cellules normales */
+th, td {
+  /* Texte aligné à gauche */
+  text-align: left;
+  /* Espace intérieur */
+  padding: 10px 8px;
+  /* Trait de séparation sous chaque ligne */
+  border-bottom: 1px solid var(--line);
+  /* Contenu centré verticalement */
+  vertical-align: middle;
+}
+/* Cellules d'en-tête uniquement */
+th {
+  /* Texte gris */
+  color: var(--muted);
+  /* Mi-gras */
+  font-weight: 600;
+  /* Petite taille */
+  font-size: .8rem;
+  /* Tout en majuscules */
+  text-transform: uppercase;
+  /* Léger espace entre les lettres */
+  letter-spacing: .03em;
+}
+
+/* Étiquette d'état (badge) */
+.badge {
+  /* Reste sur la ligne mais accepte les marges */
+  display: inline-block;
+  /* Espace intérieur */
+  padding: 3px 10px;
+  /* Forme de pilule */
+  border-radius: 20px;
+  /* Petite taille */
+  font-size: .78rem;
+  /* Mi-gras */
+  font-weight: 600;
+}
+/* Badge "Disponible" */
+.badge.ok {
+  /* Fond vert clair */
+  background: var(--ok-bg);
+  /* Texte vert */
+  color: var(--ok);
+}
+/* Badge "Emprunté" */
+.badge.out {
+  /* Fond orange clair */
+  background: var(--warn-bg);
+  /* Texte orange */
+  color: var(--warn);
+}
+/* Texte d'un emprunt en retard */
+.late {
+  /* Rouge */
+  color: var(--danger);
+  /* Mi-gras */
+  font-weight: 600;
+}
+/* Groupe de boutons d'une ligne */
+.actions {
+  /* Boutons côte à côte */
+  display: flex;
+  /* Espace entre les boutons */
+  gap: 6px;
+  /* Passage à la ligne si besoin */
+  flex-wrap: wrap;
+}
+/* Message "Aucun ouvrage trouvé" */
+.empty {
+  /* Centré */
+  text-align: center;
+  /* Gris */
+  color: var(--muted);
+  /* Espace intérieur */
+  padding: 24px;
+}
+
+/* Message temporaire en bas de l'écran */
+#toast {
+  /* Reste fixe à l'écran même si on défile */
+  position: fixed;
+  /* À 20px du bas */
+  bottom: 20px;
+  /* Placé au milieu horizontalement */
+  left: 50%;
+  /* Recentre exactement le message */
+  transform: translateX(-50%);
+  /* Fond contrasté */
+  background: var(--text);
+  /* Texte contrasté */
+  color: var(--bg);
+  /* Espace intérieur */
+  padding: 10px 18px;
+  /* Coins arrondis */
+  border-radius: 10px;
+  /* Invisible par défaut */
+  opacity: 0;
+  /* Apparition progressive en 0,25 seconde */
+  transition: opacity .25s;
+  /* Le message ne bloque pas les clics */
+  pointer-events: none;
+  /* Largeur maximale */
+  max-width: 90%;
+}
+/* Message visible (classe ajoutée par le JavaScript) */
+#toast.show {
+  /* Pleinement visible */
+  opacity: 1;
+}
+
+/* Fenêtre de dialogue */
+dialog {
+  /* Bordure fine */
+  border: 1px solid var(--line);
+  /* Coins arrondis */
+  border-radius: 12px;
+  /* Fond de carte */
+  background: var(--card);
+  /* Couleur du texte */
+  color: var(--text);
+  /* Espace intérieur */
+  padding: 20px;
+  /* Largeur : 380px maximum, ou 92% de l'écran */
+  width: min(380px, 92vw);
+}
+/* Fond assombri derrière la fenêtre */
+dialog::backdrop {
+  /* Noir semi-transparent */
+  background: rgba(0, 0, 0, .45);
+}
+/* Titre de la fenêtre */
+dialog h3 {
+  /* Marge uniquement en bas */
+  margin: 0 0 12px;
+}
+/* Ligne de boutons dans la fenêtre */
+dialog .row {
+  /* Espace au-dessus */
+  margin-top: 14px;
+  /* Boutons alignés à droite */
+  justify-content: flex-end;
+}
+
+/* Pied de page */
+footer {
+  /* Centré */
+  text-align: center;
+  /* Gris */
+  color: var(--muted);
+  /* Petite taille */
+  font-size: .8rem;
+  /* Espace intérieur haut et bas */
+  padding: 10px 0 30px;
+}

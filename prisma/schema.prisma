@@ -1,0 +1,47 @@
+// Bloc "generator" : demande à Prisma de produire le client JavaScript
+generator client {
+  // Type de client à générer
+  provider = "prisma-client-js"
+}
+
+// Bloc "datasource" : indique où se trouve la base de données
+datasource db {
+  // Type de base : SQLite (un simple fichier)
+  provider = "sqlite"
+  // Adresse lue dans le fichier .env
+  url      = env("DATABASE_URL")
+}
+
+// Table des livres
+model Livre {
+  // Clé primaire : numéro automatique 1, 2, 3...
+  id        Int       @id @default(autoincrement())
+  // Titre de type texte, unique (deux livres ne peuvent pas avoir le même titre)
+  titre     String    @unique
+  // Auteur du livre (texte)
+  auteur    String
+  // Catégorie du livre (texte)
+  categorie String
+  // Date d'ajout, remplie automatiquement avec la date du jour
+  createdAt DateTime  @default(now())
+  // Liste des emprunts de ce livre (l'historique)
+  emprunts  Emprunt[]
+}
+
+// Table des emprunts
+model Emprunt {
+  // Clé primaire automatique
+  id               Int       @id @default(autoincrement())
+  // Nom de la personne qui emprunte
+  emprunteur       String
+  // Date de l'emprunt, remplie automatiquement
+  dateEmprunt      DateTime  @default(now())
+  // Date limite de retour
+  dateRetourPrevue DateTime
+  // Date réelle du retour ; le "?" veut dire "peut être vide" tant que le livre n'est pas rendu
+  dateRetour       DateTime?
+  // Numéro du livre concerné
+  livreId          Int
+  // Lien vers le livre ; si le livre est supprimé, ses emprunts le sont aussi (Cascade)
+  livre            Livre     @relation(fields: [livreId], references: [id], onDelete: Cascade)
+}

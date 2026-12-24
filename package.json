@@ -1,0 +1,17 @@
+{
+  "name": "bibliotheque-scolaire",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "prisma generate && prisma db push && node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.0.0"
+  }
+}

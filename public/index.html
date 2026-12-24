@@ -1,0 +1,154 @@
+<!-- Indique au navigateur que c'est un document HTML5 -->
+<!DOCTYPE html>
+<!-- Début du document, la langue est le français -->
+<html lang="fr">
+<!-- Début de l'en-tête technique (non visible sur la page) -->
+<head>
+  <!-- Encodage des caractères : permet d'afficher é, è, à, etc. -->
+  <meta charset="UTF-8">
+  <!-- Adapte la page à la largeur des téléphones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Titre affiché dans l'onglet du navigateur -->
+  <title>Bibliothèque scolaire – Plateforme de gestion</title>
+  <!-- Relie la page au fichier de design style.css -->
+  <link rel="stylesheet" href="style.css">
+<!-- Fin de l'en-tête technique -->
+</head>
+<!-- Début du contenu visible -->
+<body>
+
+  <!-- Bandeau du haut de la page -->
+  <header>
+    <!-- Titre principal -->
+    <h1>📚 Bibliothèque scolaire</h1>
+    <!-- Sous-titre -->
+    <p>Plateforme de gestion des ouvrages, emprunts et retours</p>
+  <!-- Fin du bandeau -->
+  </header>
+
+  <!-- Zone principale de la page -->
+  <main>
+    <!-- Section des 4 cartes de statistiques -->
+    <section class="stats">
+      <!-- Carte 1 : le chiffre (id="sTotal") sera rempli par le JavaScript -->
+      <div class="stat"><b id="sTotal">0</b><span>Ouvrages</span></div>
+      <!-- Carte 2 : nombre de livres disponibles -->
+      <div class="stat"><b id="sDispo">0</b><span>Disponibles</span></div>
+      <!-- Carte 3 : nombre de livres empruntés -->
+      <div class="stat"><b id="sEmpr">0</b><span>Empruntés</span></div>
+      <!-- Carte 4 : nombre d'emprunts en retard -->
+      <div class="stat"><b id="sRetard">0</b><span>En retard</span></div>
+    <!-- Fin des statistiques -->
+    </section>
+
+    <!-- Bloc du formulaire d'ajout -->
+    <section class="panel">
+      <!-- Titre du bloc -->
+      <h2>Ajouter un ouvrage</h2>
+      <!-- Ligne qui aligne les champs côte à côte -->
+      <div class="row">
+        <!-- Champ texte du titre (80 caractères maximum) -->
+        <input id="fTitre" placeholder="Titre" maxlength="80">
+        <!-- Champ texte de l'auteur (60 caractères maximum) -->
+        <input id="fAuteur" placeholder="Auteur" maxlength="60">
+        <!-- Liste déroulante des catégories -->
+        <select id="fCat">
+          <!-- Choix 1 -->
+          <option>Informatique</option>
+          <!-- Choix 2 -->
+          <option>Sciences</option>
+          <!-- Choix 3 -->
+          <option>Littérature</option>
+          <!-- Choix 4 -->
+          <option>Histoire</option>
+          <!-- Choix 5 -->
+          <option>Mathématiques</option>
+          <!-- Choix 6 -->
+          <option>Autre</option>
+        <!-- Fin de la liste déroulante -->
+        </select>
+        <!-- Bouton qui déclenche l'ajout (géré dans script.js) -->
+        <button id="btnAjout">Ajouter</button>
+      <!-- Fin de la ligne de champs -->
+      </div>
+    <!-- Fin du bloc d'ajout -->
+    </section>
+
+    <!-- Bloc du catalogue -->
+    <section class="panel">
+      <!-- Titre du bloc -->
+      <h2>Catalogue</h2>
+      <!-- Ligne contenant la recherche et le filtre -->
+      <div class="row" style="margin-bottom:12px">
+        <!-- Champ de recherche : filtre le tableau pendant la frappe -->
+        <input id="recherche" type="search" placeholder="Rechercher par titre ou auteur…">
+        <!-- Liste de filtre par état -->
+        <select id="filtre">
+          <!-- Afficher tous les livres -->
+          <option value="tous">Tous les ouvrages</option>
+          <!-- Afficher seulement les disponibles -->
+          <option value="dispo">Disponibles</option>
+          <!-- Afficher seulement les empruntés -->
+          <option value="emprunte">Empruntés</option>
+        <!-- Fin du filtre -->
+        </select>
+      <!-- Fin de la ligne recherche/filtre -->
+      </div>
+      <!-- Conteneur qui permet de faire défiler le tableau sur petit écran -->
+      <div class="tablewrap">
+        <!-- Début du tableau -->
+        <table>
+          <!-- Ligne d'en-tête du tableau -->
+          <thead>
+            <!-- Les 5 titres de colonnes -->
+            <tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th>État</th><th>Actions</th></tr>
+          <!-- Fin de l'en-tête du tableau -->
+          </thead>
+          <!-- Corps du tableau : vide ici, rempli par le JavaScript -->
+          <tbody id="liste"></tbody>
+        <!-- Fin du tableau -->
+        </table>
+      <!-- Fin du conteneur du tableau -->
+      </div>
+    <!-- Fin du bloc catalogue -->
+    </section>
+  <!-- Fin de la zone principale -->
+  </main>
+
+  <!-- Pied de page -->
+  <footer>TP Outils de développement Web – Bibliothèque scolaire</footer>
+
+  <!-- Fenêtre de dialogue pour emprunter (cachée tant qu'on ne l'ouvre pas) -->
+  <dialog id="dlg">
+    <!-- Titre de la fenêtre, modifié par le JavaScript -->
+    <h3 id="dlgTitre">Emprunter</h3>
+    <!-- Champ du nom de l'emprunteur -->
+    <input id="dNom" placeholder="Nom de l'emprunteur" maxlength="50" style="width:100%">
+    <!-- Bloc de la durée du prêt -->
+    <div style="margin-top:10px">
+      <!-- Étiquette liée au champ ci-dessous (for = id du champ) -->
+      <label for="dJours" style="font-size:.85rem">Durée du prêt (jours)</label>
+      <!-- Champ numérique : de 1 à 60 jours, 14 par défaut -->
+      <input id="dJours" type="number" min="1" max="60" value="14" style="width:100%">
+    <!-- Fin du bloc durée -->
+    </div>
+    <!-- Ligne des deux boutons -->
+    <div class="row">
+      <!-- Bouton pour fermer sans enregistrer -->
+      <button class="ghost" id="dAnnuler">Annuler</button>
+      <!-- Bouton pour valider l'emprunt -->
+      <button id="dOk">Valider</button>
+    <!-- Fin de la ligne des boutons -->
+    </div>
+  <!-- Fin de la fenêtre de dialogue -->
+  </dialog>
+
+  <!-- Petit message temporaire (confirmations et erreurs) -->
+  <div id="toast" role="status"></div>
+
+  <!-- Charge le JavaScript en dernier, quand la page est déjà construite -->
+  <script src="script.js"></script>
+<!-- Fin du contenu visible -->
+</body>
+<!-- Fin du document -->
+</html>
