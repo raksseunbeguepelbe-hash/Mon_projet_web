@@ -1,84 +1,201 @@
-# range-parser
+# RC9
 
-[![NPM Version][npm-version-image]][npm-url]
-[![NPM Downloads][npm-downloads-image]][npm-url]
-[![Node.js Version][node-image]][node-url]
-[![Build Status][travis-image]][travis-url]
-[![Test Coverage][coveralls-image]][coveralls-url]
+<!-- automd:badges color=yellow codecov bundlejs -->
 
-Range header field parser.
+[![npm version](https://img.shields.io/npm/v/rc9?color=yellow)](https://npmjs.com/package/rc9)
+[![npm downloads](https://img.shields.io/npm/dm/rc9?color=yellow)](https://npmjs.com/package/rc9)
+[![bundle size](https://img.shields.io/bundlejs/size/rc9?color=yellow)](https://bundlejs.com/?q=rc9)
+[![codecov](https://img.shields.io/codecov/c/gh/unjs/rc9?color=yellow)](https://codecov.io/gh/unjs/rc9)
 
-## Installation
+<!-- /automd -->
 
-This is a [Node.js](https://nodejs.org/en/) module available through the
-[npm registry](https://www.npmjs.com/). Installation is done using the
-[`npm install` command](https://docs.npmjs.com/getting-started/installing-npm-packages-locally):
+Read/Write RC configs couldn't be easier!
+
+## Install
+
+Install dependencies:
+
+<!-- automd:pm-i -->
 
 ```sh
-$ npm install range-parser
+# ✨ Auto-detect
+npx nypm install rc9
+
+# npm
+npm install rc9
+
+# yarn
+yarn add rc9
+
+# pnpm
+pnpm install rc9
+
+# bun
+bun install rc9
 ```
 
-## API
+<!-- /automd -->
 
-<!-- eslint-disable no-unused-vars -->
+Import utils:
+
+<!-- automd:jsimport cjs src="./src/index.ts"-->
+
+**ESM** (Node.js, Bun)
 
 ```js
-var parseRange = require('range-parser')
+import {
+  defaults,
+  parse,
+  parseFile,
+  read,
+  readUser,
+  serialize,
+  write,
+  writeUser,
+  update,
+  updateUser,
+} from "rc9";
 ```
 
-### parseRange(size, header, options)
-
-Parse the given `header` string where `size` is the maximum size of the resource.
-An array of ranges will be returned or negative numbers indicating an error parsing.
-
-  * `-2` signals a malformed header string
-  * `-1` signals an unsatisfiable range
-
-<!-- eslint-disable no-undef -->
+**CommonJS** (Legacy Node.js)
 
 ```js
-// parse header from request
-var range = parseRange(size, req.headers.range)
+const {
+  defaults,
+  parse,
+  parseFile,
+  read,
+  readUser,
+  serialize,
+  write,
+  writeUser,
+  update,
+  updateUser,
+} = require("rc9");
+```
 
-// the type of the range
-if (range.type === 'bytes') {
-  // the ranges
-  range.forEach(function (r) {
-    // do something with r.start and r.end
-  })
+<!-- /automd -->
+
+
+## Usage
+
+`.conf`:
+
+```ini
+db.username=username
+db.password=multi word password
+db.enabled=true
+```
+
+**Update config:**
+
+```ts
+update({ 'db.enabled': false }) // or update(..., { name: '.conf' })
+```
+
+Push to an array:
+
+```ts
+update({ 'modules[]': 'test' })
+```
+
+**Read/Write config:**
+
+```ts
+const config = read() // or read('.conf')
+
+// config = {
+//   db: {
+//     username: 'username',
+//     password: 'multi word password',
+//     enabled: true
+//   }
+// }
+
+config.enabled = false
+write(config) // or write(config, '.conf')
+```
+
+**User Config:**
+
+It is common to keep config in user home directory (MacOS: `/Users/{name}`, Linux: `/home/{name}`, Windows: `C:\users\{name}`)
+
+you can use `readUser`/`writeuser`/`updateUser` shortcuts to quickly do this:
+
+```js
+writeUser({ token: 123 }, '.zoorc') // Will be saved in {home}/.zoorc
+
+const conf = readUser('.zoorc') // { token: 123 }
+```
+
+## Unflatten
+
+RC uses [flat](https://www.npmjs.com/package/flat) to automatically flat/unflat when writing and reading rcfile.
+
+It means that you can use `.` for keys to define objects. Some examples:
+
+- `hello.world = true` <=> `{ hello: { world: true }`
+- `test.0 = A` <=> `tags: [ 'A' ]`
+
+**Note:** If you use keys that can override like `x=` and `x.y=`, you can disable this feature by passing `flat: true` option.
+
+**Tip:** You can use keys ending with `[]` to push to an array like `test[]=A`
+
+## Native Values
+
+RC uses [destr](https://www.npmjs.com/package/destr) to convert values into native javascript values.
+
+So reading `count=123` results `{ count: 123 }` (instead of `{ count: "123" }`) if you want to preserve strings as is, can use `count="123"`.
+
+## Exports
+
+```ts
+const defaults: RCOptions;
+function parse(contents: string, options?: RCOptions): RC
+function parseFile(path: string, options?: RCOptions): RC
+function read(options?: RCOptions | string): RC;
+function readUser(options?: RCOptions | string): RC;
+function serialize(config: RC): string;
+function write(config: RC, options?: RCOptions | string): void;
+function writeUser(config: RC, options?: RCOptions | string): void;
+function update(config: RC, options?: RCOptions | string): RC;
+function updateUser(config: RC, options?: RCOptions | string): RC;
+```
+
+**Types:**
+
+```ts
+type RC = Record<string, any>;
+interface RCOptions {
+    name?: string;
+    dir?: string;
+    flat?: boolean;
 }
 ```
 
-#### Options
+**Defaults:**
 
-These properties are accepted in the options object.
-
-##### combine
-
-Specifies if overlapping & adjacent ranges should be combined, defaults to `false`.
-When `true`, ranges will be combined and returned as if they were specified that
-way in the header.
-
-<!-- eslint-disable no-undef -->
-
-```js
-parseRange(100, 'bytes=50-55,0-10,5-10,56-60', { combine: true })
-// => [
-//      { start: 0,  end: 10 },
-//      { start: 50, end: 60 }
-//    ]
+```ini
+{
+  name: '.conf',
+  dir: process.cwd(),
+  flat: false
+}
 ```
+
+### Why RC9?
+
+Be the first one to guess 🐇 <!-- Hint: do research about rc files history -->
 
 ## License
 
-[MIT](LICENSE)
+<!-- automd:contributors license=MIT -->
 
-[coveralls-image]: https://badgen.net/coveralls/c/github/jshttp/range-parser/master
-[coveralls-url]: https://coveralls.io/r/jshttp/range-parser?branch=master
-[node-image]: https://badgen.net/npm/node/range-parser
-[node-url]: https://nodejs.org/en/download
-[npm-downloads-image]: https://badgen.net/npm/dm/range-parser
-[npm-url]: https://npmjs.org/package/range-parser
-[npm-version-image]: https://badgen.net/npm/v/range-parser
-[travis-image]: https://badgen.net/travis/jshttp/range-parser/master
-[travis-url]: https://travis-ci.org/jshttp/range-parser
+Published under the [MIT](https://github.com/unjs/rc9/blob/main/LICENSE) license.
+Made by [community](https://github.com/unjs/rc9/graphs/contributors) 💛
+<br><br>
+<a href="https://github.com/unjs/rc9/graphs/contributors">
+<img src="https://contrib.rocks/image?repo=unjs/rc9" />
+</a>
+
+<!-- /automd -->
